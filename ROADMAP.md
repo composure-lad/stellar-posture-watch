@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T20:00Z (merge upstream #285-#288; renumber #134-#137 guards to 9.140-9.143)
+Last updated: 2026-12-20T19:03Z (close #138-#141 spec table, changelog row gate, security claims matrix, contract table)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1132,6 +1132,25 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   URLs and `mailto:`, resolves relative files and GitHub-style heading fragments, reports
   source file, line and target, and proves it fails on a temporary copy with one heading
   renamed. **Issue:** #137.
+- [x] **9.144** Hold the site spec table and the example workflow to `action.yml`. Done-when:
+  `tests/test_site_spec_table.py` parses the spec-table rows and the indented `inputs:` block,
+  compares names, requirement badges and defaults, checks every `with:` key in
+  `example/workflow.yml` is documented, and fixes the `config` default cell to
+  `.posture/gauge.toml`. **Issue:** #138.
+- [x] **9.145** Require a roadmap changelog row when a task checkbox moves. Done-when:
+  `scripts/check_roadmap_touched.sh` fails when the diff contains a changed `- [ ]`, `- [x]` or
+  `- [~]` task line and no added `| YYYY-MM-DD |` row, while a documentation-only bump and a
+  task change with a row still pass; `tests/test_roadmap_changelog_row.py` covers both shapes
+  in a scratch repository. **Issue:** #139.
+- [x] **9.146** Map every in-scope `SECURITY.md` bullet to the tests that prove it. Done-when:
+  `tests/test_security_claims.py` holds one row per in-scope bullet with claim text, test ids
+  and fixtures, resolves every id through `unittest.defaultTestLoader`, and holds the
+  `SECURITY.md` case count to the distinct test ids in the table. **Issue:** #140.
+- [x] **9.147** Hold the report contract table to the renderer's behaviour. Done-when:
+  `tests/test_contract_table.py` parses the `ARCHITECTURE.md` section 2 table, proves each
+  refused path exits 2 when removed, proves each display-only path renders its documented
+  empty, zero or `(none)` value, and proves the not-load-bearing paths leave the body
+  unchanged. **Issue:** #141.
 
 - [x] **9.128** Put the ROADMAP changelog back in date order and keep it there. Done-when: section 8 rows are non-increasing by date with existing intra-date order left alone, the stray blank line inside the changelog table is gone, and `tests/test_roadmap_changelog_order.py` extracts only section 8, collects every `| YYYY-MM-DD |` row across blank lines, and names both row dates when order breaks. **Issue:** #142.
 - [x] **9.129** Hold the mypy target list to the scripts tree. Done-when: `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` appear in the explicit `pyproject.toml` mypy files list, `mypy` succeeds on the expanded list, and `tests/test_mypy_targets.py` fails when a script is added to the tree and not the list and when a listed file is deleted. **Issue:** #143.
@@ -1219,7 +1238,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 142 | 142 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 146 | 146 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1228,6 +1247,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-20T19:03Z | Close #138-#141: add `tests/test_site_spec_table.py` and correct the site `config` default to `.posture/gauge.toml`; require a changelog row in `scripts/check_roadmap_touched.sh` when a task checkbox moves; add the `SECURITY.md` in-scope claims matrix and count; add `tests/test_contract_table.py` for the `ARCHITECTURE.md` contract table; regenerate progress and README metrics. | 9.144, 9.145, 9.146, 9.147 |
 | 2026-12-19T20:00Z | Merge upstream #285-#288 (exit code table, site input interface, README case count guard, CONTRIBUTING checks list) with the four integrity guards for #134-#137. Renumber those four rows to 9.140-9.143, complete upstream rows 9.136-9.139 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1129 tests. | 9.136, 9.137, 9.138, 9.139, 9.140, 9.141, 9.142, 9.143 |
 | 2026-12-19T19:00Z | Merge upstream #280-#284 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard, site builder pins, Wave packet claims) with the four integrity guards for #134-#137. Renumber those four rows to 9.136-9.139, complete upstream rows 9.132-9.135 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1118 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137, 9.138, 9.139 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
